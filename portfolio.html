@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akshitha Velayudhan — Python Developer | Full Stack Developer</title>
+  <meta name="description" content="Personal developer portfolio of Akshitha Velayudhan — Python Developer and Full Stack Developer building practical, responsive, and user-friendly web applications." />
+  <meta name="author" content="Akshitha Velayudhan" />
+  <meta property="og:title" content="Akshitha Velayudhan — Python Developer | Full Stack Developer" />
+  <meta property="og:description" content="Explore projects, technical skills, and resume of Akshitha Velayudhan, Python & Full Stack Developer." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono, Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            signature: ['"Caveat"', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Portfolio Stylesheet (Extracted cleanly as style.css when downloaded) -->
+  <style id="portfolio-styles">
+/* =========================================================================
+   DESIGN TOKENS & THEME VARIABLES (Obsidian & Crimson / Warm Alabaster)
+   ========================================================================= */
+:root,
+[data-theme="dark"] {
+  --bg-base: #070709;
+  --bg-surface: #101014;
+  --bg-elevated: #16161B;
+  --bg-glass: rgba(16, 16, 20, 0.78);
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text-primary: #F5F5F7;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+  --accent: #DC2626;
+  --accent-bright: #EF4444;
+  --accent-deep: #991B1B;
+  --accent-glow: rgba(220, 38, 38, 0.28);
+  --accent-soft: rgba(220, 38, 38, 0.12);
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --pill-primary-bg: #F5F5F7;
+  --pill-primary-text: #070709;
+  --pill-primary-hover: #FFFFFF;
+  --card-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.85);
+}
+
+[data-theme="light"] {
+  --bg-base: #F8F7F4;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F1EFEA;
+  --bg-glass: rgba(248, 247, 244, 0.86);
+  --border-hairline: rgba(17, 17, 20, 0.09);
+  --border-strong: rgba(17, 17, 20, 0.18);
+  --text-primary: #111114;
+  --text-secondary: #4B4B55;
+  --text-muted: #71717A;
+  --accent: #B91C1C;
+  --accent-bright: #DC2626;
+  --accent-deep: #7F1D1D;
+  --accent-glow: rgba(185, 28, 28, 0.16);
+  --accent-soft: rgba(185, 28, 28, 0.08);
+  --grid-line: rgba(17, 17, 20, 0.045);
+  --pill-primary-bg: #111114;
+  --pill-primary-text: #F8F7F4;
+  --pill-primary-hover: #27272A;
+  --card-shadow: 0 18px 40px -22px rgba(17, 17, 20, 0.12);
+}
+
+/* =========================================================================
+   BASE STYLES & ARCHITECTURAL GRID BACKDROP
+   ========================================================================= */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: top center;
+}
+
+/* Semantic Utility Helpers */
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-muted { color: var(--text-muted); }
+.text-accent { color: var(--accent-bright); }
+.border-hairline { border-color: var(--border-hairline); }
+
+/* =========================================================================
+   GLASSMORPHIC NAVBAR & ACTIVE SECTION INDICATOR
+   ========================================================================= */
+.glass-nav {
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--card-shadow);
+}
+
+.nav-link {
+  position: relative;
+  color: var(--text-secondary);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+}
+
+.nav-link.active {
+  color: var(--text-primary);
+  background-color: var(--accent-soft);
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+/* =========================================================================
+   SURFACES, SPOTLIGHT CARDS & CRIMSON FRAMES
+   ========================================================================= */
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--card-shadow);
+  transition: border-color 0.28s ease, transform 0.28s ease, background-color 0.3s ease;
+}
+
+.surface-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s ease;
+}
+
+.spotlight-card {
+  position: relative;
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    420px circle at var(--mouse-x) var(--mouse-y),
+    rgba(239, 68, 68, 0.35),
+    transparent 55%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.crimson-frame {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 80% 15%, rgba(220, 38, 38, 0.42), transparent 55%),
+    radial-gradient(circle at 15% 90%, rgba(153, 27, 27, 0.35), transparent 55%),
+    linear-gradient(145deg, #1b0a0c 0%, #0d0d12 58%, #16090b 100%);
+}
+
+.crimson-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
+/* =========================================================================
+   BUTTONS
+   ========================================================================= */
+.btn-primary-pill {
+  background-color: var(--pill-primary-bg);
+  color: var(--pill-primary-text);
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary-pill:hover {
+  background-color: var(--pill-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px -10px var(--accent-glow);
+}
+
+.btn-glass-pill {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-glass-pill:hover {
+  border-color: rgba(239, 68, 68, 0.55);
+  background-color: var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+/* =========================================================================
+   ANIMATIONS (TYPING CARET, AMBIENT ORBS, PROJECT HOVER, REVEAL)
+   ========================================================================= */
+.typing-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.15em;
+  background-color: var(--accent-bright);
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: blinkCaret 0.9s steps(2, start) infinite;
+}
+
+@keyframes blinkCaret {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.ambient-orb {
+  animation: orbDrift 14s ease-in-out infinite alternate;
+}
+
+@keyframes orbDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-18px, 16px, 0) scale(1.06); }
+}
+
+.project-preview-inner {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover .project-preview-inner {
+  transform: scale(1.03) translateY(-2px);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Accessible Focus Outline */
+:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ambient-orb, .typing-caret { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .project-preview-inner, .btn-primary-pill, .btn-glass-pill { transition: none; }
+}
+  </style>
+</head>
+
+<body class="antialiased selection:bg-red-600/30 selection:text-white">
+
+  <!-- =========================================================================
+       1. STICKY FLOATING NAVIGATION BAR
+       ========================================================================= -->
+  <header class="fixed top-0 inset-x-0 z-50 px-4 sm:px-6 pt-4 pointer-events-none">
+    <nav class="glass-nav pointer-events-auto max-w-6xl mx-auto rounded-2xl px-4 sm:px-5 py-3 flex items-center justify-between gap-4" aria-label="Primary Navigation">
+      <!-- Brand Identity -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-red-600 to-red-900 text-white font-display font-bold text-sm flex items-center justify-center shadow-[0_0_20px_rgba(220,38,38,0.35)] group-hover:scale-105 transition-transform">
+          AV
+        </span>
+        <span class="font-display font-semibold text-sm sm:text-base tracking-tight text-primary">
+          Akshitha <span class="text-secondary font-normal hidden sm:inline">Velayudhan</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <ul class="hidden lg:flex items-center gap-1 text-sm font-medium" role="menubar">
+        <li><a href="#home" class="nav-link active px-3.5 py-2 rounded-xl" data-section="home">Home</a></li>
+        <li><a href="#about" class="nav-link px-3.5 py-2 rounded-xl" data-section="about">About</a></li>
+        <li><a href="#skills" class="nav-link px-3.5 py-2 rounded-xl" data-section="skills">Skills</a></li>
+        <li><a href="#projects" class="nav-link px-3.5 py-2 rounded-xl" data-section="projects">Projects</a></li>
+        <li><a href="#contact" class="nav-link px-3.5 py-2 rounded-xl" data-section="contact">Contact</a></li>
+      </ul>
+
+      <!-- Right Controls: Theme Toggle + CTA + Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle dark and light theme"
+          class="w-10 h-10 rounded-xl surface-elevated flex items-center justify-center text-secondary hover:text-primary hover:border-red-500/50 transition-colors"
+        >
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="iconSun" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="iconMoon" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="#contact" class="hidden sm:inline-flex btn-primary-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold items-center gap-1.5">
+          Let's Talk
+        </a>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          class="lg:hidden w-10 h-10 rounded-xl surface-elevated flex items-center justify-center text-primary"
+        >
+          <svg id="menuIconOpen" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Slide-Down Drawer -->
+    <div id="mobileDrawer" class="lg:hidden pointer-events-auto max-w-6xl mx-auto mt-2 hidden">
+      <div class="glass-nav rounded-2xl p-4 shadow-2xl">
+        <ul class="flex flex-col gap-1 text-sm font-medium">
+          <li><a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-primary hover:bg-red-500/10" data-section="home">Home</a></li>
+          <li><a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-secondary hover:text-primary hover:bg-red-500/10" data-section="about">About</a></li>
+          <li><a href="#skills" class="mobile-nav-link block px-4 py-3 rounded-xl text-secondary hover:text-primary hover:bg-red-500/10" data-section="skills">Skills</a></li>
+          <li><a href="#projects" class="mobile-nav-link block px-4 py-3 rounded-xl text-secondary hover:text-primary hover:bg-red-500/10" data-section="projects">Projects</a></li>
+          <li><a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-secondary hover:text-primary hover:bg-red-500/10" data-section="contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================================
+         2. HERO SECTION (#home)
+         ========================================================================= -->
+    <section id="home" class="relative pt-32 pb-16 sm:pt-36 sm:pb-24 overflow-hidden">
+      <!-- Lightweight HTML5 Canvas Grid-Node Shimmer -->
+      <canvas id="heroCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-65" aria-hidden="true"></canvas>
+
+      <!-- Dramatic Crimson Ambient Glows -->
+      <div class="ambient-orb absolute -top-24 right-[-10%] w-[520px] h-[520px] rounded-full pointer-events-none blur-[120px]" style="background: radial-gradient(circle, rgba(220,38,38,0.34) 0%, rgba(153,27,27,0.12) 45%, transparent 72%);" aria-hidden="true"></div>
+      <div class="ambient-orb absolute bottom-0 left-[-8%] w-[380px] h-[380px] rounded-full pointer-events-none blur-[110px]" style="background: radial-gradient(circle, rgba(220,38,38,0.14) 0%, transparent 70%); animation-delay: -6s;" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Prominent Display Name -->
+            <div class="reveal space-y-3" style="transition-delay: 80ms;">
+              <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.06] text-primary">
+                Akshitha <span class="bg-gradient-to-r from-red-500 via-red-400 to-rose-300 bg-clip-text text-transparent">Velayudhan</span>
+              </h1>
+
+              <!-- Animated Typing Introduction -->
+              <p class="font-mono text-base sm:text-lg text-secondary flex items-center flex-wrap gap-2">
+                <span class="text-accent">&gt;_</span>
+                <span id="typingText" class="text-primary font-medium">Python Developer</span><span class="typing-caret" aria-hidden="true"></span>
+              </p>
+            </div>
+
+            <!-- Recruiter-Focused Introduction -->
+            <p class="reveal text-base sm:text-lg text-secondary leading-relaxed max-w-2xl" style="transition-delay: 150ms;">
+              I design and build practical, responsive full-stack web applications with <strong class="text-primary font-semibold">Python</strong>, <strong class="text-primary font-semibold">Flask</strong>, and modern frontend technologies—turning ideas into clean, reliable software that people enjoy using.
+            </p>
+
+            <!-- Primary & Secondary CTA Buttons -->
+            <div class="reveal flex flex-wrap items-center gap-3.5 pt-2" style="transition-delay: 220ms;">
+              <a href="#projects" class="btn-primary-pill px-6 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2">
+                <span>Explore My Work</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </a>
+
+              <button type="button" data-action="download-resume" class="btn-glass-pill px-6 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2">
+                <svg class="w-4 h-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span>Download Resume</span>
+              </button>
+            </div>
+
+            <!-- Social Icon Links -->
+            <div class="reveal flex items-center gap-3 pt-2" style="transition-delay: 280ms;">
+              <a data-config-href="githubUrl" href="https://github.com/akshi-tha" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="w-11 h-11 rounded-xl surface-elevated flex items-center justify-center text-secondary hover:text-primary hover:border-red-500/50 hover:-translate-y-0.5 transition-all">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                </svg>
+              </a>
+              <a data-config-href="linkedinUrl" href="https://www.linkedin.com/in/akshitha-v-0a3508220" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="w-11 h-11 rounded-xl surface-elevated flex items-center justify-center text-secondary hover:text-primary hover:border-red-500/50 hover:-translate-y-0.5 transition-all">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </a>
+              <span class="h-5 w-px bg-zinc-700/50 mx-1"></span>
+              <span class="text-xs font-mono text-muted">Open to Developer Opportunities</span>
+            </div>
+          </div>
+
+          <!-- Right Editorial Column: Crimson-Illuminated Architecture Card -->
+          <div class="lg:col-span-5 reveal" style="transition-delay: 200ms;">
+            <div class="crimson-frame rounded-3xl p-5 sm:p-6 border border-red-500/25 shadow-2xl">
+              <div class="relative z-10 rounded-2xl bg-[#0B0B0F]/90 border border-white/10 overflow-hidden backdrop-blur-md">
+                <!-- Window Header -->
+                <div class="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-white/[0.02]">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-zinc-600"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                  </div>
+                  <span class="font-mono text-[11px] text-zinc-400">app.py — flask_stack</span>
+                </div>
+
+                <!-- Minimal Clean Code Preview -->
+                <div class="p-4 sm:p-5 font-mono text-xs sm:text-[13px] leading-relaxed text-zinc-300 space-y-1.5">
+                  <div><span class="text-red-400">from</span> flask <span class="text-red-400">import</span> Flask, jsonify</div>
+                  <div><span class="text-red-400">import</span> sqlite3</div>
+                  <div class="pt-1"><span class="text-zinc-500"># Clean, modular full-stack architecture</span></div>
+                  <div>app = Flask(<span class="text-rose-300">__name__</span>)</div>
+                  <div class="pt-1"><span class="text-red-400">@app.route</span>(<span class="text-rose-300">"/api/health"</span>)</div>
+                  <div><span class="text-red-400">def</span> <span class="text-white">status</span>():</div>
+                  <div class="pl-4"><span class="text-red-400">return</span> jsonify({</div>
+                  <div class="pl-8"><span class="text-rose-300">"developer"</span>: <span class="text-zinc-100">"Akshitha Velayudhan"</span>,</div>
+                  <div class="pl-8"><span class="text-rose-300">"focus"</span>: [<span class="text-zinc-100">"Python"</span>, <span class="text-zinc-100">"Flask"</span>, <span class="text-zinc-100">"Web UI"</span>]</div>
+                  <div class="pl-4">})</div>
+                </div>
+
+                <!-- Request Flow Strip -->
+                <div class="px-4 py-3.5 border-t border-white/10 bg-white/[0.02] flex items-center justify-between gap-2 text-[11px] font-mono">
+                  <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-zinc-200">Client UI</span>
+                  <span class="text-red-400">───&gt;</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-red-500/15 border border-red-500/30 text-red-200">Flask API</span>
+                  <span class="text-red-400">───&gt;</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-zinc-200">SQLite</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Minimalist Tech Stack Strip -->
+        <div class="reveal mt-16 pt-8 border-t border-hairline" style="transition-delay: 300ms;">
+          <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-muted mb-5 text-center sm:text-left">Core Technologies &amp; Tools</p>
+          <div class="flex flex-wrap items-center justify-center sm:justify-between gap-x-6 gap-y-3 text-sm font-mono text-secondary">
+            <span class="hover:text-primary transition-colors">Python</span>
+            <span class="hover:text-primary transition-colors">Flask</span>
+            <span class="hover:text-primary transition-colors">JavaScript</span>
+            <span class="hover:text-primary transition-colors">HTML5</span>
+            <span class="hover:text-primary transition-colors">CSS3</span>
+            <span class="hover:text-primary transition-colors">SQLite</span>
+            <span class="hover:text-primary transition-colors">SQL</span>
+            <span class="hover:text-primary transition-colors">VS Code</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         3. ABOUT ME SECTION (#about)
+         ========================================================================= -->
+    <section id="about" class="py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Editorial Narrative -->
+          <div class="lg:col-span-5 space-y-5 reveal">
+            <span class="inline-block font-mono text-xs uppercase tracking-[0.2em] text-accent">About Me</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-primary leading-tight">
+              Building thoughtful software from backend logic to user interface.
+            </h2>
+            <p class="text-secondary leading-relaxed">
+              I'm <strong class="text-primary font-semibold">Akshitha Velayudhan</strong>, a Python Developer and Full Stack Developer focused on creating practical, reliable, and user-friendly web applications. I enjoy working across the full stack; designing clean, responsive interfaces on the frontend and structuring clear, maintainable backend workflows with Python, Flask, and SQLite.
+            </p>
+            <p class="text-secondary leading-relaxed">
+              My approach to engineering is rooted in curiosity and structured problem solving. Whether I'm building an interactive browser experience or organizing database-backed application logic, I prioritize readability, usability, and continuous learning with every project I ship.
+            </p>
+          </div>
+
+          <!-- 4 Sleek Bento Cards with Crimson Accents -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            <article class="spotlight-card surface-card rounded-2xl p-6 reveal relative overflow-hidden">
+              <div class="absolute -top-12 -right-12 w-32 h-32 rounded-full blur-2xl pointer-events-none" style="background: radial-gradient(circle, rgba(220,38,38,0.22), transparent 70%);"></div>
+              <div class="w-11 h-11 rounded-xl surface-elevated flex items-center justify-center text-accent mb-4">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+              </div>
+              <h3 class="font-display font-semibold text-lg text-primary mb-2">Practical Full-Stack Craft</h3>
+              <p class="text-sm text-secondary leading-relaxed">
+                Connecting intuitive frontend experiences with dependable backend routes and relational data storage to solve everyday problems cleanly.
+              </p>
+            </article>
+
+            <article class="spotlight-card surface-card rounded-2xl p-6 reveal relative overflow-hidden" style="transition-delay: 80ms;">
+              <div class="absolute -bottom-12 -left-12 w-32 h-32 rounded-full blur-2xl pointer-events-none" style="background: radial-gradient(circle, rgba(220,38,38,0.22), transparent 70%);"></div>
+              <div class="w-11 h-11 rounded-xl surface-elevated flex items-center justify-center text-accent mb-4">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="4 17 10 11 4 5"></polyline>
+                  <line x1="12" y1="19" x2="20" y2="19"></line>
+                </svg>
+              </div>
+              <h3 class="font-display font-semibold text-lg text-primary mb-2">Python &amp; Backend Clarity</h3>
+              <p class="text-sm text-secondary leading-relaxed">
+                Writing clean, readable Python and Flask code with organized application structure, predictable data handling, and clear separation of concerns.
+              </p>
+            </article>
+
+            <article class="spotlight-card surface-card rounded-2xl p-6 reveal relative overflow-hidden" style="transition-delay: 140ms;">
+              <div class="absolute -top-12 -left-12 w-32 h-32 rounded-full blur-2xl pointer-events-none" style="background: radial-gradient(circle, rgba(220,38,38,0.18), transparent 70%);"></div>
+              <div class="w-11 h-11 rounded-xl surface-elevated flex items-center justify-center text-accent mb-4">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                  <path d="M3 9h18M9 21V9"></path>
+                </svg>
+              </div>
+              <h3 class="font-display font-semibold text-lg text-primary mb-2">Responsive, User-First Interfaces</h3>
+              <p class="text-sm text-secondary leading-relaxed">
+                Designing layouts that adapt seamlessly across desktop, tablet, and mobile screens with clear hierarchy, smooth feedback, and accessibility in mind.
+              </p>
+            </article>
+
+            <article class="spotlight-card surface-card rounded-2xl p-6 reveal relative overflow-hidden" style="transition-delay: 200ms;">
+              <div class="absolute -bottom-12 -right-12 w-32 h-32 rounded-full blur-2xl pointer-events-none" style="background: radial-gradient(circle, rgba(220,38,38,0.22), transparent 70%);"></div>
+              <div class="w-11 h-11 rounded-xl surface-elevated flex items-center justify-center text-accent mb-4">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12h4l3-7 4 14 3-7h6"></path>
+                </svg>
+              </div>
+              <h3 class="font-display font-semibold text-lg text-primary mb-2">Structured Problem Solving</h3>
+              <p class="text-sm text-secondary leading-relaxed">
+                Breaking complex requirements into manageable steps, debugging methodically, and picking up new tools and patterns efficiently as needs evolve.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4. TECHNICAL SKILLS SECTION (#skills)
+         ========================================================================= -->
+    <section id="skills" class="py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-12 reveal">
+          <span class="inline-block font-mono text-xs uppercase tracking-[0.2em] text-accent mb-3">Technical Skills</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-primary">
+            Focused stack for modern web development.
+          </h2>
+          <p class="text-secondary mt-3">
+            The core languages, frameworks, database technologies, and developer tools I work with to build and ship web applications.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Category 1: Frontend -->
+          <div class="spotlight-card surface-card rounded-2xl p-6 sm:p-7 reveal">
+            <div class="flex items-center gap-3.5 mb-5">
+              <div class="w-11 h-11 rounded-xl bg-red-600/15 border border-red-500/25 flex items-center justify-center text-accent">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display font-semibold text-lg text-primary">Frontend</h3>
+                <p class="text-xs font-mono text-muted">UI &amp; Interactive Experiences</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="px-3.5 py-2 rounded-xl surface-elevated text-sm font-medium text-primary hover:border-red-500/50 hover:-translate-y-0.5 transition-all">HTML</span>
+              <span class="px-3.5 py-2 rounded-xl surface-elevated text-sm font-medium text-primary hover:border-red-500/50 hover:-translate-y-0.5 transition-all">CSS</span>
+              <span class="px-3.5 py-2 rounded-xl surface-elevated text-sm font-medium text-primary hover:border-red-500/50 hover:-translate-y-0.5 transition-all">JavaScript</span>
+              <span class="px-3.5 py-2 rounded-xl surface-elevated text-sm font-medium text-primary hover:border-red-500/50 hover:-translate-y-0.5 transition-all">Responsive Web Design</span>
+            </div>
+          </div>
+
+          <!-- Category 2: Backend -->
+          <div class="spotlight-card surface-card rounded-2xl p-6 sm:p-7 reveal" style="transition-delay: 80ms;">
+            <div class="flex items-center gap-3.5 mb-5">
+              <div class="w-11 h-11 rounded-xl bg-red-600/15 border border-red-500/25 flex items-center justify-center text-accent">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="3" width="20" height="7" rx="2"></rect>
+                  <rect x="2" y="14" width="20" height="7" rx="2"></rect>
+                  <line x1="6" y1="6.5" x2="6.01" y2="6.5"></line>
+                  <line x1="6" y1="17.5" x2="6.01" y2="17.5"></line>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display font-semibold text-lg text-primary">Backend</h3>
+                <p class="text-xs font-mono text-muted">Application Logic &amp; Routing</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="px-3.5 py-2 rounded-xl surface-elevated text-sm font-medium text-primary hover:border-red-500/50 hover:-translate-y-0.5 transition-all">Python</span>
+              <span class="px-3.5 py-2 rounded-xl surface-elevated text-sm font-medium text-primary hover:border-red-500/50 hover:-translate-y-0.5 transition-all">Flask</span>
+            </div>
+          </div>
+
+          <!-- Category 3: Database -->
+          <div class="spotlight-card surface-card rounded-2xl p-6 sm:p-7 reveal" style="transition-delay: 140ms;">
+            <div class="flex items-center gap-3.5 mb-5">
+              <div class="w-11 h-11 rounded-xl bg-red-600/15 border border-red-500/25 flex items-center justify-center text-accent">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display font-semibold text-lg text-primary">Database</h3>
+                <p class="text-xs font-mono text-muted">Relational Data Persistence</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="px-3.5 py-2 rounded-xl surface-elevated text-sm font-medium text-primary hover:border-red-500/50 hover:-translate-y-0.5 transition-all">SQLite</span>
+              <span class="px-3.5 py-2 rounded-xl surface-elevated text-sm font-medium text-primary hover:border-red-500/50 hover:-translate-y-0.5 transition-all">SQL</span>
+            </div>
+          </div>
+
+          <!-- Category 4: Tools -->
+          <div class="spotlight-card surface-card rounded-2xl p-6 sm:p-7 reveal" style="transition-delay: 200ms;">
+            <div class="flex items-center gap-3.5 mb-5">
+              <div class="w-11 h-11 rounded-xl bg-red-600/15 border border-red-500/25 flex items-center justify-center text-accent">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display font-semibold text-lg text-primary">Tools</h3>
+                <p class="text-xs font-mono text-muted">Version Control &amp; Workflow</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="px-3.5 py-2 rounded-xl surface-elevated text-sm font-medium text-primary hover:border-red-500/50 hover:-translate-y-0.5 transition-all">Git</span>
+              <span class="px-3.5 py-2 rounded-xl surface-elevated text-sm font-medium text-primary hover:border-red-500/50 hover:-translate-y-0.5 transition-all">GitHub</span>
+              <span class="px-3.5 py-2 rounded-xl surface-elevated text-sm font-medium text-primary hover:border-red-500/50 hover:-translate-y-0.5 transition-all">VS Code</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         5. PROJECTS – INTERACTIVE PROJECT SHOWCASE (#projects)
+         ========================================================================= -->
+    <section id="projects" class="py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
+          <div class="max-w-2xl">
+            <span class="inline-block font-mono text-xs uppercase tracking-[0.2em] text-accent mb-3">Selected Work</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-primary">
+              Featured Applications &amp; Projects
+            </h2>
+          </div>
+        </div>
+
+        <!-- Staggered Editorial 2-Column Project Grid (Rendered from PORTFOLIO_CONFIG) -->
+        <div id="projectsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         6. CONTACT SECTION (#contact) — Direct Contact Cards Only
+         ========================================================================= -->
+    <section id="contact" class="py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-12 reveal">
+          <span class="inline-block font-mono text-xs uppercase tracking-[0.2em] text-accent mb-3">Get In Touch</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-primary">
+            Let's build something great together.
+          </h2>
+          <p class="text-secondary mt-3">
+            I'm actively looking for Python Developer and Full Stack Developer opportunities. Reach out directly via email or connect with me on LinkedIn and GitHub.
+          </p>
+        </div>
+
+        <!-- Clean 3-Column Direct Contact Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 reveal">
+          <!-- Email Card with Copy Button -->
+          <div class="spotlight-card surface-card rounded-2xl p-6 flex flex-col justify-between gap-5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="w-11 h-11 rounded-xl surface-elevated flex items-center justify-center text-accent shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+              </div>
+              <button
+                id="copyEmailBtn"
+                type="button"
+                class="px-3.5 py-2 rounded-xl surface-elevated text-xs font-mono text-primary hover:border-red-500/50 transition-colors shrink-0"
+              >
+                Copy
+              </button>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-mono text-muted">Email</p>
+              <a data-config-mailto="email" href="mailto:akshithav1512@gmail.com" class="text-sm sm:text-base font-medium text-primary hover:text-accent transition-colors truncate block mt-1" data-config="email">akshithav1512@gmail.com</a>
+            </div>
+          </div>
+
+          <!-- LinkedIn Card -->
+          <a data-config-href="linkedinUrl" href="https://www.linkedin.com/in/akshitha-v-0a3508220" target="_blank" rel="noopener noreferrer" class="spotlight-card surface-card rounded-2xl p-6 flex flex-col justify-between gap-5 group block">
+            <div class="flex items-start justify-between gap-3">
+              <div class="w-11 h-11 rounded-xl surface-elevated flex items-center justify-center text-accent shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </div>
+              <svg class="w-4 h-4 text-muted group-hover:text-accent group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-mono text-muted">LinkedIn</p>
+              <p class="text-sm sm:text-base font-medium text-primary mt-1">Connect on LinkedIn</p>
+            </div>
+          </a>
+
+          <!-- GitHub Card -->
+          <a data-config-href="githubUrl" href="https://github.com/akshi-tha" target="_blank" rel="noopener noreferrer" class="spotlight-card surface-card rounded-2xl p-6 flex flex-col justify-between gap-5 group block">
+            <div class="flex items-start justify-between gap-3">
+              <div class="w-11 h-11 rounded-xl surface-elevated flex items-center justify-center text-accent shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                </svg>
+              </div>
+              <svg class="w-4 h-4 text-muted group-hover:text-accent group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-mono text-muted">GitHub</p>
+              <p class="text-sm sm:text-base font-medium text-primary mt-1">View Repositories</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       7. FOOTER
+       ========================================================================= -->
+  <footer class="border-t border-hairline py-10 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <p class="font-display font-semibold text-base text-primary" data-config="name">Akshitha Velayudhan</p>
+        <p class="text-xs font-mono text-secondary mt-0.5" data-config="title">Python Developer | Full Stack Developer</p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a data-config-href="githubUrl" href="https://github.com/akshi-tha" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-10 h-10 rounded-xl surface-elevated flex items-center justify-center text-secondary hover:text-primary hover:border-red-500/50 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </a>
+        <a data-config-href="linkedinUrl" href="https://www.linkedin.com/in/akshitha-v-0a3508220" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-xl surface-elevated flex items-center justify-center text-secondary hover:text-primary hover:border-red-500/50 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
+        <button id="backToTopBtn" type="button" aria-label="Back to top" class="btn-glass-pill px-4 py-2.5 rounded-xl text-xs font-mono inline-flex items-center gap-1.5">
+          <span>Top</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  
+
+  <!-- =========================================================================
+       ACCESSIBLE MODALS (Project Detail Modal & Resume Preview Modal)
+       ========================================================================= -->
+  <div id="modalBackdrop" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="modalContent" class="surface-card rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 relative border border-hairline">
+      <button id="modalCloseBtn" type="button" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-xl surface-elevated flex items-center justify-center text-secondary hover:text-primary">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[80] hidden items-center gap-2.5 px-4 py-3 rounded-xl surface-card border border-red-500/40 text-sm text-primary shadow-2xl" role="status" aria-live="polite">
+    <span class="w-2 h-2 rounded-full bg-red-500"></span>
+    <span id="toastMessage"></span>
+  </div>
+
+  <!-- =========================================================================
+       JAVASCRIPT APPLICATION (Extracted cleanly as script.js when downloaded)
+       ========================================================================= -->
+  <script id="portfolio-script">
+/* =========================================================================
+   CENTRALIZED PORTFOLIO CONFIGURATION
+   Update your details, image paths, links, and resume path here.
+   ========================================================================= */
+const PORTFOLIO_CONFIG = {
+  name: "Akshitha Velayudhan",
+  title: "Python Developer | Full Stack Developer",
+  email: "akshithav1512@gmail.com",
+  githubUrl: "https://github.com/akshi-tha",
+  linkedinUrl: "https://www.linkedin.com/in/akshitha-v-0a3508220",
+  resumeUrl: "Akshitha V -Resume.pdf",
+  resumeConfigured: true, 
+  typingPhrases: [
+    "Python Developer",
+    "Full Stack Developer",
+    "Web Application Developer",
+    "Problem Solver"
+  ],
+  projects: [
+    {
+      id: "speed-type",
+      name: "Speed Type",
+      category: "Interactive Web App",
+      description: "A modern typing speed test website that helps users measure typing speed and accuracy through interactive typing exercises.",
+      technologies: ["HTML", "CSS", "JavaScript"],
+      features: [
+        "Real-time typing feedback with character-level highlighting",
+        "Live Words Per Minute (WPM) calculation",
+        "Accuracy tracking and countdown timer",
+        "Interactive typing sounds and error sound effects",
+        "Multiple practice paragraphs for varied sessions"
+      ],
+      githubUrl: "https://github.com/akshi-tha/speed-typing",
+      liveDemoUrl: "https://akshi-tha.github.io/speed-typing/",
+      screenshotUrl: "speed typing.png",
+      previewType: "speed-type"
+    },
+    {
+      id: "fundflow",
+      name: "FundFlow — Expense Tracker",
+      category: "Full Stack Python App",
+      description: "A personal expense management application built to help users manage and monitor their income and expenses.",
+      technologies: ["Python", "Flask", "HTML", "CSS", "JavaScript"],
+      features: [
+        "Expense tracking with clear categorization",
+        "Income management and balance overview",
+        "Persistent transaction records stored in SQLite",
+        "Clean expense summaries for personal budgeting"
+      ],
+      githubUrl: "https://github.com/akshi-tha/Fundflow", // 
+      liveDemoUrl: "",
+      screenshotUrl: "fundflow.png", 
+      previewType: "fundflow"
+    },
+    {
+      id: "autoplanify",
+      name: "AutoPlanify",
+      category: "Full Stack Web App",
+      description: "An automated college timetable generator web application that simplifies academic scheduling by turning class details, subject requirements, and teacher availability into conflict-free timetables.",
+      technologies: ["Python", "Flask", "HTML", "CSS", "JavaScript"],
+      features: [
+        "Role-based access supporting Admins, Heads of Department, and Teachers with dedicated permissions",
+        "Management of class details, including class names, sections, and available time slots",
+        "Subject configuration with subject codes, names, and required weekly sessions",
+        "Teacher assignments paired with customizable faculty availability tracking",
+        "Automated timetable generation designed to minimize scheduling conflicts and optimize resource usage"
+      ],
+      githubUrl: "https://github.com/akshi-tha/automatic-timetable-generator",
+      liveDemoUrl: "https://fundflow.pythonanywhere.com/#", 
+      screenshotUrl: "autoplanify.png", 
+      previewType: "autoplanify"
+    }
+  ]
+};
+
+/* =========================================================================
+   UTILITIES: TOAST, MODAL, CLIPBOARD, REDUCED MOTION
+   ========================================================================= */
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let toastTimer = null;
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  const toastMsg = document.getElementById("toastMessage");
+  if (!toast || !toastMsg) return;
+  toastMsg.textContent = message;
+  toast.classList.remove("hidden");
+  toast.classList.add("flex");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.add("hidden");
+    toast.classList.remove("flex");
+  }, 3200);
+}
+
+function openModal(htmlContent) {
+  const backdrop = document.getElementById("modalBackdrop");
+  const body = document.getElementById("modalBody");
+  if (!backdrop || !body) return;
+  body.innerHTML = htmlContent;
+  backdrop.classList.remove("hidden");
+  backdrop.classList.add("flex");
+  document.body.style.overflow = "hidden";
+  const closeBtn = document.getElementById("modalCloseBtn");
+  if (closeBtn) closeBtn.focus();
+}
+
+function closeModal() {
+  const backdrop = document.getElementById("modalBackdrop");
+  if (!backdrop) return;
+  backdrop.classList.add("hidden");
+  backdrop.classList.remove("flex");
+  document.body.style.overflow = "";
+}
+
+function copyTextToClipboard(text) {
+  const tempInput = document.createElement("textarea");
+  tempInput.value = text;
+  tempInput.style.position = "fixed";
+  tempInput.style.opacity = "0";
+  document.body.appendChild(tempInput);
+  tempInput.select();
+  try {
+    document.execCommand("copy");
+    showToast("Email copied to clipboard");
+  } catch (err) {
+    showToast("Unable to copy automatically. Email: " + text);
+  } finally {
+    document.body.removeChild(tempInput);
+  }
+}
+
+/* =========================================================================
+   APPLY CENTRALIZED CONFIG TO DOM
+   ========================================================================= */
+function hydrateConfig() {
+  document.querySelectorAll("[data-config='name']").forEach(el => el.textContent = PORTFOLIO_CONFIG.name);
+  document.querySelectorAll("[data-config='title']").forEach(el => el.textContent = PORTFOLIO_CONFIG.title);
+  document.querySelectorAll("[data-config='email']").forEach(el => el.textContent = PORTFOLIO_CONFIG.email);
+  document.querySelectorAll("[data-config-mailto='email']").forEach(el => el.setAttribute("href", "mailto:" + PORTFOLIO_CONFIG.email));
+  document.querySelectorAll("[data-config-href='githubUrl']").forEach(el => el.setAttribute("href", PORTFOLIO_CONFIG.githubUrl));
+  document.querySelectorAll("[data-config-href='linkedinUrl']").forEach(el => el.setAttribute("href", PORTFOLIO_CONFIG.linkedinUrl));
+}
+
+/* =========================================================================
+   DARK / LIGHT THEME TOGGLE (PERSISTED IN LOCALSTORAGE)
+   ========================================================================= */
+function initTheme() {
+  let saved = null;
+  try {
+    saved = localStorage.getItem("av-portfolio-theme");
+  } catch (e) {
+    saved = null;
+  }
+  const initialTheme = saved === "light" ? "light" : "dark";
+  applyTheme(initialTheme);
+
+  const toggleBtn = document.getElementById("themeToggle");
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try {
+        localStorage.setItem("av-portfolio-theme", next);
+      } catch (e) {}
+    });
+  }
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  const sun = document.getElementById("iconSun");
+  const moon = document.getElementById("iconMoon");
+  if (!sun || !moon) return;
+  if (theme === "dark") {
+    sun.classList.remove("hidden");
+    moon.classList.add("hidden");
+  } else {
+    sun.classList.add("hidden");
+    moon.classList.remove("hidden");
+  }
+}
+
+/* =========================================================================
+   NAVIGATION: MOBILE DRAWER & ACTIVE SECTION INDICATOR
+   ========================================================================= */
+function initNavigation() {
+  const mobileBtn = document.getElementById("mobileMenuBtn");
+  const drawer = document.getElementById("mobileDrawer");
+  const iconOpen = document.getElementById("menuIconOpen");
+  const iconClose = document.getElementById("menuIconClose");
+
+  function setDrawer(open) {
+    if (!drawer || !iconOpen || !iconClose || !mobileBtn) return;
+    drawer.classList.toggle("hidden", !open);
+    iconOpen.classList.toggle("hidden", open);
+    iconClose.classList.toggle("hidden", !open);
+    mobileBtn.setAttribute("aria-expanded", String(open));
+  }
+
+  if (mobileBtn) {
+    mobileBtn.addEventListener("click", () => {
+      const isOpen = !drawer.classList.contains("hidden");
+      setDrawer(!isOpen);
+    });
+  }
+
+  document.querySelectorAll(".mobile-nav-link").forEach(link => {
+    link.addEventListener("click", () => setDrawer(false));
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      setDrawer(false);
+      closeModal();
+    }
+  });
+
+  // Active section indicator via IntersectionObserver
+  const sections = document.querySelectorAll("section[id]");
+  const navLinks = document.querySelectorAll(".nav-link");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute("id");
+          navLinks.forEach(link => {
+            link.classList.toggle("active", link.dataset.section === id);
+          });
+        }
+      });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+
+    sections.forEach(sec => observer.observe(sec));
+  }
+
+  // Back to top
+  const backToTop = document.getElementById("backToTopBtn");
+  if (backToTop) {
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+    });
+  }
+}
+
+/* =========================================================================
+   ANIMATED TYPING INTRODUCTION
+   ========================================================================= */
+function initTypingEffect() {
+  const el = document.getElementById("typingText");
+  const phrases = PORTFOLIO_CONFIG.typingPhrases;
+  if (!el || !phrases.length) return;
+
+  if (prefersReducedMotion) {
+    el.textContent = phrases[0];
+    return;
+  }
+
+  let phraseIdx = 0;
+  let charIdx = phrases[0].length;
+  let isDeleting = true;
+
+  function tick() {
+    const current = phrases[phraseIdx];
+    if (isDeleting) {
+      charIdx--;
+      el.textContent = current.substring(0, charIdx);
+      if (charIdx === 0) {
+        isDeleting = false;
+        phraseIdx = (phraseIdx + 1) % phrases.length;
+        setTimeout(tick, 320);
+        return;
+      }
+      setTimeout(tick, 42);
+    } else {
+      charIdx++;
+      el.textContent = current.substring(0, charIdx);
+      if (charIdx === current.length) {
+        isDeleting = true;
+        setTimeout(tick, 1800);
+        return;
+      }
+      setTimeout(tick, 75);
+    }
+  }
+
+  setTimeout(tick, 1800);
+}
+
+/* =========================================================================
+   LIGHTWEIGHT HERO CANVAS GRID-NODE SHIMMER (PAUSES WHEN HIDDEN)
+   ========================================================================= */
+function initHeroCanvas() {
+  const canvas = document.getElementById("heroCanvas");
+  if (!canvas || prefersReducedMotion) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  let width = 0, height = 0, rafId = null;
+  const nodes = [];
+
+  function resize() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    width = canvas.width = rect.width;
+    height = canvas.height = rect.height;
+    nodes.length = 0;
+    const count = Math.min(28, Math.floor((width * height) / 38000));
+    for (let i = 0; i < count; i++) {
+      nodes.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+        r: Math.random() * 1.6 + 0.8,
+        alpha: Math.random() * 0.45 + 0.15
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      n.x += n.vx;
+      n.y += n.vy;
+      if (n.x < 0 || n.x > width) n.vx *= -1;
+      if (n.y < 0 || n.y > height) n.vy *= -1;
+
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(239, 68, 68, ${n.alpha})`;
+      ctx.fill();
+
+      for (let j = i + 1; j < nodes.length; j++) {
+        const m = nodes[j];
+        const dist = Math.hypot(n.x - m.x, n.y - m.y);
+        if (dist < 130) {
+          ctx.beginPath();
+          ctx.moveTo(n.x, n.y);
+          ctx.lineTo(m.x, m.y);
+          ctx.strokeStyle = `rgba(220, 38, 38, ${(1 - dist / 130) * 0.12})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+    rafId = requestAnimationFrame(draw);
+  }
+
+  resize();
+  draw();
+  window.addEventListener("resize", resize);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    } else if (!document.hidden && !rafId) {
+      draw();
+    }
+  });
+}
+
+/* =========================================================================
+   SPOTLIGHT BORDER TRACKING & SCROLL REVEAL
+   ========================================================================= */
+function initInteractions() {
+  document.addEventListener("mousemove", (e) => {
+    document.querySelectorAll(".spotlight-card").forEach(card => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+    });
+  });
+
+  const revealEls = document.querySelectorAll(".reveal");
+  if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+    revealEls.forEach(el => el.classList.add("is-visible"));
+    return;
+  }
+
+  const revealObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  revealEls.forEach(el => revealObserver.observe(el));
+}
+
+/* =========================================================================
+   PROJECTS: IMAGE PREVIEWS (WITH CLEAN FALLBACK) & DETAIL MODAL
+   ========================================================================= */
+function getFallbackMockup(project) {
+  if (project.previewType === "speed-type") {
+    return `
+      <div class="w-full rounded-xl bg-[#0B0B0F] border border-white/10 p-4 text-left font-mono shadow-xl">
+        <div class="flex items-center justify-between text-[10px] text-zinc-400 pb-3 border-b border-white/10">
+          <span class="text-white font-semibold">Speed Type</span>
+          <div class="flex items-center gap-3">
+            <span>WPM <strong class="text-red-400">68</strong></span>
+            <span>ACC <strong class="text-emerald-400">98%</strong></span>
+            <span>00:42</span>
+            <span class="px-1.0 py-0.5 rounded bg-red-500/20 text-red-300">SFX ON</span>
+          </div>
+        </div>
+        <div class="py-4 text-xs leading-relaxed text-zinc-500 select-none">
+          <span class="text-zinc-100">Clean code is simple and direct. </span><span class="text-red-400 underline decoration-red-500">It</span><span class="bg-red-500/30 text-white px-0.5">r</span>eads like well-written prose and makes every function purpose clear to the reader.
+        </div>
+        <div class="flex items-center justify-between text-[10px] text-zinc-500 pt-2 border-t border-white/10">
+          <span>Paragraph 2 / 5</span>
+          <span class="text-zinc-300">Restart &#8635;</span>
+        </div>
+      </div>
+    `;
+  }
+
+  if (project.previewType === "autoplanify") {
+    return `
+      <div class="w-full rounded-xl bg-[#0B0B0F] border border-white/10 p-4 text-left shadow-xl">
+        <div class="flex items-center justify-between pb-3 border-b border-white/10">
+          <span class="font-display font-semibold text-xs text-white">AutoPlanify</span>
+          <span class="font-mono text-[10px] text-zinc-400">Planner Preview</span>
+        </div>
+        <div class="space-y-2 my-3 font-mono text-[10px] text-zinc-300">
+          <div class="flex items-center justify-between px-2.5 py-2 rounded-lg bg-white/[0.04] border border-white/5">
+            <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Task Prioritization</span>
+            <span class="text-emerald-400">Scheduled</span>
+          </div>
+          <div class="flex items-center justify-between px-2.5 py-2 rounded-lg bg-white/[0.04] border border-white/5">
+            <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-red-400"></span>Smart Daily Timeline</span>
+            <span class="text-red-300">Active</span>
+          </div>
+          <div class="flex items-center justify-between px-2.5 py-2 rounded-lg bg-white/[0.04] border border-white/5">
+            <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-zinc-400"></span>Workflow Milestones</span>
+            <span class="text-zinc-400">Queued</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-[10px] font-mono text-zinc-500 pt-2 border-t border-white/10">
+          <span>Add autoplanify.png to display screenshot</span>
+          <span class="text-red-400">PNG Ready</span>
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="w-full rounded-xl bg-[#0B0B0F] border border-white/10 p-4 text-left shadow-xl">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <span class="font-display font-semibold text-xs text-white">FundFlow</span>
+        <span class="font-mono text-[10px] text-zinc-400">Expense Tracker</span>
+      </div>
+      <div class="grid grid-cols-3 gap-2 my-3 font-mono">
+        <div class="p-2 rounded-lg bg-white/[0.04] border border-white/5">
+          <div class="text-[9px] text-zinc-400">Income</div>
+          <div class="text-xs text-emerald-400 font-semibold mt-0.5">Tracked</div>
+        </div>
+        <div class="p-2 rounded-lg bg-white/[0.04] border border-white/5">
+          <div class="text-[9px] text-zinc-400">Expenses</div>
+          <div class="text-xs text-red-400 font-semibold mt-0.5">Logged</div>
+        </div>
+        <div class="p-2 rounded-lg bg-white/[0.04] border border-white/5">
+          <div class="text-[9px] text-zinc-400">Summary</div>
+          <div class="text-xs text-white font-semibold mt-0.5">SQLite DB</div>
+        </div>
+      </div>
+      <div class="space-y-1.5 font-mono text-[10px] text-zinc-300">
+        <div class="flex justify-between px-2.5 py-1.5 rounded bg-white/[0.03]"><span>Groceries &amp; Essentials</span><span class="text-red-400">Expense</span></div>
+        <div class="flex justify-between px-2.5 py-1.5 rounded bg-white/[0.03]"><span>Monthly Allowance / Salary</span><span class="text-emerald-400">Income</span></div>
+      </div>
+      <div class="mt-3 h-1.5 w-full rounded-full bg-white/10 overflow-hidden flex">
+        <div class="h-full w-3/5 bg-red-500"></div>
+        <div class="h-full w-1/4 bg-rose-300/70"></div>
+      </div>
+    </div>
+  `;
+}
+
+function getProjectPreviewMarkup(project) {
+  const fallback = getFallbackMockup(project);
+  if (project.screenshotUrl) {
+    const safeSrc = encodeURI(project.screenshotUrl);
+    return `
+      <div class="w-full">
+        <img
+          src="${safeSrc}"
+          alt="${project.name} application screenshot"
+          loading="lazy"
+          class="w-full  object-contain border border-white/10 shadow-xl bg-[#0B0B0F]"
+          onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+        />
+        <div class="hidden">${fallback}</div>
+      </div>
+    `;
+  }
+  return fallback;
+}
+
+function renderProjects() {
+  const grid = document.getElementById("projectsGrid");
+  if (!grid) return;
+
+  grid.innerHTML = PORTFOLIO_CONFIG.projects.map((project, idx) => {
+    const staggerClass = idx % 2 === 1 ? "lg:mt-10" : "";
+    const techBadges = project.technologies.map(t =>
+      `<span class="px-2.5 py-1 rounded-lg surface-elevated font-mono text-xs text-secondary">${t}</span>`
+    ).join("");
+
+    const githubAction = project.githubUrl
+      ? `<a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn-glass-pill px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5">GitHub</a>`
+      : `<button type="button" data-unconfigured="GitHub repository URL for ${project.name}" class="btn-glass-pill px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 opacity-80">GitHub</button>`;
+
+    const liveAction = project.liveDemoUrl
+  ? `<a href="${project.liveDemoUrl}" target="_blank" rel="noopener noreferrer" class="btn-glass-pill px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5">Live Demo</a>`
+  : "";
+    return `
+      <article class="project-card spotlight-card surface-card rounded-3xl p-4 sm:p-5 reveal ${staggerClass}">
+        <div class="crimson-frame rounded-2xl p-5 sm:p-6 mb-5 border border-red-500/20">
+          <div class="project-preview-inner relative z-10">
+            ${getProjectPreviewMarkup(project)}
+          </div>
+        </div>
+
+        <div class="px-1 space-y-4">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-accent">${project.category}</span>
+              <h3 class="font-display font-bold text-2xl text-primary mt-0.5">${project.name}</h3>
+            </div>
+            <button type="button" data-view-project="${project.id}" aria-label="View ${project.name} details" class="w-10 h-10 rounded-full surface-elevated flex items-center justify-center text-primary hover:border-red-500/60 hover:text-accent transition-colors shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10"/>
+              </svg>
+            </button>
+          </div>
+
+          <p class="text-sm text-secondary leading-relaxed">${project.description}</p>
+
+          <div class="flex flex-wrap gap-2">${techBadges}</div>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-2">
+            <button type="button" data-view-project="${project.id}" class="btn-primary-pill px-4 py-2 rounded-xl text-xs font-semibold">
+              View Project
+            </button>
+            ${githubAction}
+            ${liveAction}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  // Bind View Project modal triggers
+  grid.querySelectorAll("[data-view-project]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const project = PORTFOLIO_CONFIG.projects.find(p => p.id === btn.dataset.viewProject);
+      if (!project) return;
+      openModal(`
+        <div class="space-y-5">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-accent">${project.category}</span>
+            <h3 id="modalTitle" class="font-display font-bold text-2xl sm:text-3xl text-primary mt-1">${project.name}</h3>
+          </div>
+          <div class="crimson-frame rounded-2xl p-5 border border-red-500/20">
+            <div class="relative z-10">${getProjectPreviewMarkup(project)}</div>
+          </div>
+          <p class="text-sm sm:text-base text-secondary leading-relaxed">${project.description}</p>
+          <div>
+            <h4 class="font-display font-semibold text-sm uppercase tracking-wider text-primary mb-3">Key Features</h4>
+            <ul class="space-y-2 text-sm text-secondary">
+              ${project.features.map(f => `<li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-red-500 mt-2 shrink-0"></span><span>${f}</span></li>`).join("")}
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-display font-semibold text-sm uppercase tracking-wider text-primary mb-2.5">Technologies</h4>
+            <div class="flex flex-wrap gap-2">
+              ${project.technologies.map(t => `<span class="px-3 py-1 rounded-lg surface-elevated font-mono text-xs text-primary">${t}</span>`).join("")}
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-3 pt-2 border-t border-hairline">
+            ${project.liveDemoUrl
+              ? `<a href="${project.liveDemoUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary-pill px-5 py-2.5 rounded-full text-xs font-semibold">Open Live Demo</a>`
+              : ""
+            }
+            ${project.githubUrl
+              ? `<a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn-glass-pill px-5 py-2.5 rounded-full text-xs font-semibold">Open GitHub Repository</a>`
+              : `<span class="text-xs font-mono text-muted py-2">Tip: Add your GitHub repo URL in PORTFOLIO_CONFIG.</span>`
+            }
+          </div>
+        </div>
+      `);
+    });
+  });
+
+  // Bind unconfigured link helper toast
+  grid.querySelectorAll("[data-unconfigured]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      showToast(`Configure ${btn.dataset.unconfigured} in PORTFOLIO_CONFIG.`);
+    });
+  });
+}
+
+/* =========================================================================
+   RESUME ACTIONS (DOWNLOAD & PREVIEW MODAL)
+   ========================================================================= */
+function initResumeActions() {
+  document.querySelectorAll("[data-action='download-resume']").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (PORTFOLIO_CONFIG.resumeConfigured) {
+        const a = document.createElement("a");
+        a.href = PORTFOLIO_CONFIG.resumeUrl;
+        a.download = "Akshitha V -Resume.pdf";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast("Downloading resume...");
+      } else {
+        openResumeConfigModal();
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-action='view-resume']").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (PORTFOLIO_CONFIG.resumeConfigured) {
+        openModal(`
+          <div class="space-y-4">
+            <h3 id="modalTitle" class="font-display font-bold text-xl text-primary">Resume Preview</h3>
+            <iframe src="${PORTFOLIO_CONFIG.resumeUrl}" title="Akshitha Velayudhan Resume PDF" class="w-full h-[65vh] rounded-xl border border-hairline bg-white"></iframe>
+          </div>
+        `);
+      } else {
+        openResumeConfigModal();
+      }
+    });
+  });
+}
+
+function openResumeConfigModal() {
+  openModal(`
+    <div class="space-y-4">
+      <span class="font-mono text-xs uppercase tracking-widest text-accent">Resume Setup</span>
+      <h3 id="modalTitle" class="font-display font-bold text-2xl text-primary">Resume PDF Path Not Configured Yet</h3>
+      <p class="text-sm text-secondary leading-relaxed">
+        To enable instant resume downloading, place your PDF file at the configured path and set <code class="font-mono text-accent">resumeConfigured: true</code> inside <code class="font-mono text-primary">PORTFOLIO_CONFIG</code> in <code class="font-mono text-primary">script.js</code>.
+      </p>
+      <div class="surface-elevated rounded-xl p-4 font-mono text-xs text-secondary overflow-x-auto">
+        resumeUrl: "Akshitha V -Resume.pdf",<br/>
+        resumeConfigured: true
+      </div>
+    </div>
+  `);
+}
+
+/* =========================================================================
+   CONTACT: COPY EMAIL BUTTON
+   ========================================================================= */
+function initContact() {
+  const copyBtn = document.getElementById("copyEmailBtn");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", () => {
+      copyTextToClipboard(PORTFOLIO_CONFIG.email);
+    });
+  }
+}
+
+/* =========================================================================
+   MODAL CLOSE LISTENERS & INITIALIZATION
+   ========================================================================= */
+function initPortfolio() {
+  const closeBtn = document.getElementById("modalCloseBtn");
+  const backdrop = document.getElementById("modalBackdrop");
+  if (closeBtn) closeBtn.addEventListener("click", closeModal);
+  if (backdrop) {
+    backdrop.addEventListener("click", (e) => {
+      if (e.target.id === "modalBackdrop") closeModal();
+    });
+  }
+
+  hydrateConfig();
+  initTheme();
+  initNavigation();
+  initTypingEffect();
+  renderProjects();
+  initResumeActions();
+  initContact();
+  initHeroCanvas();
+  initInteractions();
+}
+
+if (document.readyState === "loading") {
+  window.addEventListener("DOMContentLoaded", initPortfolio);
+} else {
+  initPortfolio();
+}
+  </script>
+
+  
+</body>
+</html>
